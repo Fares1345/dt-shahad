@@ -8,7 +8,9 @@
 {% set hero_badge = badge is defined and badge ? badge : trans('hero.badge') %}
 {% set hero_title = title is defined and title ? title : trans('hero.title') %}
 {% set hero_subtitle = subtitle is defined and subtitle ? subtitle : trans('hero.subtitle') %}
-{% set hero_image = image is defined and image ? image : '/assets/images/hero.jpg' %}
+{% set hero_image = image is defined and image ? image : 'assets/images/hero.jpg' %}
+{% set hero_image_is_remote = hero_image starts with 'http://' or hero_image starts with 'https://' or hero_image starts with '//' or hero_image starts with 'data:' %}
+{% set hero_image_src = hero_image_is_remote ? hero_image : (hero_image|trim('/')|asset) %}
 {% set title_lines = hero_title|split('\n') %}
 {% set title_main = title_lines[0] %}
 {% set title_accent = title_lines[1] is defined and title_lines[1] ? title_lines[1] : null %}
@@ -47,7 +49,7 @@
     <div class="dt-hero__media">
         <div class="dt-hero__frame">
             {% if hero_image %}
-                <img src="{{ hero_image }}" alt="{{ trans('hero.image_alt') }}" class="dt-hero__img">
+                <img src="{{ hero_image_src }}" alt="{{ trans('hero.image_alt') }}" class="dt-hero__img">
             {% else %}
                 <div class="dt-hero__placeholder">
                     {% include 'partials.logo' with { width: 140 } %}

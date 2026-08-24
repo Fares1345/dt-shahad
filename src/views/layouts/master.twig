@@ -76,27 +76,24 @@
 
         {% hook 'body:start' %}
 
-        {% component 'header.header' %}
+        {% include 'partials.header' %}
 
         <main id="main-content" role="main">
             {% block content %}{% endblock %}
         </main>
 
-        {% component 'footer.footer' %}
+        {% include 'partials.footer' %}
 
     </div>
 
     {% hook 'body:end' %}
 
-    <salla-offer-modal></salla-offer-modal>
-    <salla-search></salla-search>
-    <salla-login-modal></salla-login-modal>
-
-    <script
-        defer
-        crossorigin="anonymous"
-        src="{{ 'app.js' | asset }}"
-    ></script>
+    <salla-offer-modal data-testid="store-offer-modal"></salla-offer-modal>
+    <salla-search data-testid="store-search-modal"></salla-search>
+    <salla-login-modal data-testid="store-login-modal"></salla-login-modal>
+    {% if store.scope is defined and store.scope %}
+        <salla-scopes data-testid="store-scopes" selection="{{ store.scope.display_as == 'popup' ? 'mandatory' : 'optional' }}"></salla-scopes>
+    {% endif %}
 
     <script
         defer
@@ -130,27 +127,6 @@
         })();
     </script>
 
-<<<<<<< HEAD
-    <div class="app-inner">
-        {% hook 'body:start' %}
-        {% include 'partials.header' %}
-        <main id="main-content" role="main">
-            {% block content %}{% endblock %}
-        </main>
-        {% include 'partials.footer' %}
-        {% hook 'body:end' %}
-    </div>
-
-    {# Twilight Global Components - required for storefront functionality #}
-    <salla-offer-modal data-testid="store-offer-modal"></salla-offer-modal>
-    <salla-search data-testid="store-search-modal"></salla-search>
-    <salla-login-modal data-testid="store-login-modal"></salla-login-modal>
-    {% if store.scope %}
-        <salla-scopes data-testid="store-scopes" selection="{{ store.scope.display_as == 'popup' ? 'mandatory' : 'optional' }}"></salla-scopes>
-    {% endif %}
-
-=======
->>>>>>> a3179c3 (New Changes)
     {% block scripts %}{% endblock %}
 
 </body>
