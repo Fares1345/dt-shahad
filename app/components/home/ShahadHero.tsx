@@ -13,7 +13,7 @@ interface HeroData {
   position?: number;
 }
 
-export function ShahadHero({ data = {} }: { data?: HeroData }) {
+export function ShahadHero({ data = {}, packagesLink = false }: { data?: HeroData; packagesLink?: boolean }) {
   const { t } = useTranslation();
   const { theme } = useTwilight();
   const title = data.title || t('shahad.hero.title', 'Nourishment designed for your life');
@@ -37,10 +37,13 @@ export function ShahadHero({ data = {} }: { data?: HeroData }) {
             {data.subtitle || t('shahad.hero.subtitle', 'Thoughtful nutrition plans that fit your needs and daily routine.')}
           </p>
           <div className="shahad-hero__actions" data-shahad-intro>
-            <Link to="/products" className="shahad-cta">
+            {packagesLink ? <a href="#shahad-packages" className="shahad-cta">
               {motion && <ShineBorder />}
               {t('shahad.hero.cta', 'Explore packages')} <span aria-hidden="true">↗</span>
-            </Link>
+            </a> : <Link to="/products" className="shahad-cta">
+              {motion && <ShineBorder />}
+              {t('shahad.hero.cta', 'Explore packages')} <span aria-hidden="true">↗</span>
+            </Link>}
           </div>
         </div>
         <span className="shahad-hero__signature" aria-hidden="true">DT. SHAHAD</span>

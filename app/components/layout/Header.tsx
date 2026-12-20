@@ -324,7 +324,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
               <SallaCartSummary
                 className={`header-action${cartCount === 0 ? ' header-action--cart-empty' : ''}`}
               >
-                <ShoppingBagIcon slot="icon" aria-hidden="true" />
+                <ShoppingBagIcon slot="icon" role="img" aria-label={t('blocks.header.cart', 'Cart')} />
               </SallaCartSummary>
               <SearchButton label={searchLabel} />
               <ColorSchemeToggle />

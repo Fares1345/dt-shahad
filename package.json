@@ -1,6 +1,6 @@
 {
   "name": "dt-shahad",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "DT. SHAHAD — clinical nutrition, Salla Twilight React storefront",
   "type": "module",
   "scripts": {
@@ -12,7 +12,8 @@
     "gen:dark-components": "node scripts/salla-components-dark.mjs",
     "test": "node scripts/test.mjs run",
     "test:watch": "node scripts/test.mjs",
-    "test:coverage": "node scripts/test.mjs run --coverage"
+    "test:coverage": "node scripts/test.mjs run --coverage",
+    "test:storefront": "node scripts/storefront-smoke.mjs"
   },
   "dependencies": {
     "@salla.sa/twilight-components-react": "^3.0.2",
@@ -46,6 +47,7 @@
     "autoprefixer": "^10.5.4",
     "esbuild": "0.28.2",
     "jsdom": "^30.0.1",
+    "playwright": "1.66.1",
     "postcss": "8.5.26",
     "rollup-plugin-visualizer": "^7.1.1",
     "sass": "^1.103.1",

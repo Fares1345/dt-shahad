@@ -16,6 +16,7 @@
 .site-header .header-action { transition: color .18s, background-color .18s, scale .18s; }
 .site-header .header-action:active { scale: .94; }
 .site-header__brand { letter-spacing: -.02em; }
+.shahad-text-logo { display: inline-flex; align-items: center; justify-content: center; font-size: clamp(1.05rem, 2vw, 1.7rem); font-weight: 750; color: var(--shahad-ink); white-space: nowrap; }
 .store-footer { border-block-start: 1px solid var(--shahad-line); }
 .store-footer:not(.store-footer--sheet) { padding-block-start: clamp(1.25rem, 3vw, 2.75rem); }
 .store-footer:not(.store-footer--sheet) .store-footer__inner { padding-block: clamp(2rem, 5vw, 4.5rem); }
@@ -83,6 +84,25 @@
 .shahad-package__badge { position: absolute; inset-inline-start: .85rem; inset-block-start: .85rem; z-index: 3; color: #fff; background: #303b29; font-size: .74rem; font-weight: 700; padding: .4rem .85rem; border-radius: 999px; pointer-events: none; }
 .shahad-package--featured .s-product-card-entry { outline: 2px solid #78825c; outline-offset: -2px; }
 .shahad-packages__empty { padding: 2rem; border: 1px solid var(--shahad-line); border-radius: var(--shahad-radius); color: var(--shahad-muted); text-align: center; }
+.shahad-information__note { color: var(--shahad-muted); font-size: .9rem; margin-block-end: 1.5rem; line-height: 1.8; }
+.shahad-information__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.65rem); align-items: stretch; }
+.shahad-info-plan { display: flex; flex-direction: column; min-width: 0; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--shahad-surface); color: var(--shahad-ink); border: 1px solid var(--shahad-line); border-radius: var(--shahad-radius); transition: box-shadow .25s, border-color .25s; }
+.shahad-info-plan--featured { background: #303b29; color: #fffdf8; border-color: #303b29; }
+.shahad-info-plan__intro { padding-block-end: 1.3rem; border-block-end: 1px solid rgb(128 133 115 / .35); }
+.shahad-info-plan__duration { font-size: .85rem; margin-block-end: .6rem; font-weight: 650; }
+.shahad-info-plan__intro h3 { font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.5; font-weight: 650; }
+.shahad-info-plan__benefits { flex: 1; display: grid; align-content: start; gap: 1rem; padding-block: 1.5rem; font-size: .94rem; line-height: 1.65; }
+.shahad-info-plan__benefits li { display: flex; gap: .6rem; align-items: start; }
+.shahad-info-plan__benefits li > span { flex: 0 0 1.25rem; font-weight: 700; color: #64754d; }
+.shahad-info-plan--featured .shahad-info-plan__benefits li > span { color: #dde4c9; }
+.shahad-info-plan__bottom { border-block-start: 1px solid rgb(128 133 115 / .35); padding-block-start: 1.25rem; }
+.shahad-info-plan__price { font-size: 1.2rem; font-weight: 700; margin-block-end: 1rem; }
+.shahad-info-plan__cta { width: 100%; }
+.shahad-info-plan--featured .shahad-info-plan__cta { background: #fffdf8; color: #303b29; }
+.shahad-info-plan--featured .shahad-info-plan__cta:hover { background: #e5e7d9; color: #303b29; }
+.app-inner:has(.shahad-information) .mobile-bottom-bar__item.is-active { background: #303b29; color: #fffdf8; }
+@media (hover: hover) and (pointer: fine) { .shahad-info-plan:hover { border-color: #889478; box-shadow: 0 12px 32px rgb(41 43 35 / .10); } }
+@media (max-width: 767px) { .shahad-information__grid { grid-template-columns: 1fr; } }
 
 /* One card and action treatment for all catalog, search, category and wishlist pages. */
 .s-product-card-entry { border: 1px solid var(--shahad-line); border-radius: 1rem; overflow: hidden; transition: border-color .24s, box-shadow .24s; }
@@ -90,6 +110,7 @@
 .s-product-card-entry .s-product-card-image img { transition: scale .48s cubic-bezier(.22, 1, .36, 1); }
 .s-product-card-entry .s-product-card-content { padding-inline: .9rem; padding-block: .8rem; }
 .s-product-card-entry .s-product-card-content-title { font-weight: 650; line-height: 1.55; }
+.s-product-card-entry .s-product-card-sale-price span { opacity: 1; color: var(--shahad-muted); }
 .s-product-card-entry salla-add-product-button, .s-product-card-entry .s-product-card-wishlist-btn { transition: scale .15s ease; }
 .s-product-card-entry salla-add-product-button:active, .s-product-card-entry .s-product-card-wishlist-btn:active { scale: .96; }
 .s-product-card-entry:focus-within { border-color: #78825c; box-shadow: 0 0 0 2px rgb(120 130 92 / .2); }

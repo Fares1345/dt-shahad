@@ -24,7 +24,9 @@ salla theme preview --with-editor
 
 The `.env` store binding is local only. A published storefront gets the store from its domain. `twilight.json` retains the previous DT. SHAHAD home-block UUIDs and field identifiers. The merchant can add or reorder **Home hero** and **DT. SHAHAD packages**, select real products and a featured package, choose colors and disable motion and particles from the theme editor.
 
-Without configured home blocks the homepage displays the nutrition introduction and the latest products from the API, with a link to the complete catalog. Product options, cart, payments, discounts, availability, search, accounts and other flows use Twilight's native functionality and its React wrappers. Existing Salla store settings are respected. Clinical content is editable and no claim or result is fabricated.
+Without configured home blocks the homepage displays the nutrition introduction and package section. For merchants who cannot sell service products, enable the information-plan setting to show three editable plan descriptions and contact links sourced from the store's own public contact settings. Price fields are optional and can be filled after the merchant confirms them. Disable this setting when the merchant is ready to sell services and the section uses live Salla products. Product options, cart, payments, discounts, availability, search, accounts and other flows use Twilight's native functionality and its React wrappers.
+
+Run the responsive browser smoke test on the actual preview URL with `pnpm test:storefront <storefront-preview-url>`.
 
 ## Motion and accessibility
 

@@ -4,6 +4,8 @@ import { product, type ProductsListSource } from '@salla.sa/twilight-theme-engin
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { FixedProductsSkeleton } from '@salla.sa/twilight-components-react';
 import { ProductCard } from '../product';
+import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
+import { ShahadInfoPlans } from './ShahadInfoPlans';
 
 type Selection = number | string | { id?: number; value?: number | string };
 type ProductPicker = { source?: ProductsListSource | 'product_ids' | 'products'; source_value?: Selection[] | Selection } | Selection[];
@@ -19,14 +21,18 @@ interface PackageData { title?: string; subtitle?: string; products?: ProductPic
 
 export function ShahadPackages({ data = {} }: { data?: PackageData }) {
   const { t } = useTranslation();
+  const { theme } = useTwilight();
+  const settings = (theme?.settings ?? {}) as Record<string, unknown>;
+  const informationOnly = settings.shahad_info_mode === true;
   const ids = productIds(data.products);
   const featured = productIds(data.featured)[0];
-  const { data: result, isLoading, isError } = useQuery(product.queries.list({
+  const { data: result, isLoading, isError } = useQuery({ ...product.queries.list({
     source: ids.length ? 'selected' : 'latest',
     sourceValue: ids.length ? ids : undefined,
     perPage: ids.length || 8,
-  }));
+  }), enabled: !informationOnly });
   const items = result?.items ?? [];
+  const informationPlans = informationOnly || (!isLoading && !isError && items.length === 0 && settings.shahad_info_mode !== false);
 
   return (
     <section className="shahad-packages" id="shahad-packages">
@@ -36,9 +42,9 @@ export function ShahadPackages({ data = {} }: { data?: PackageData }) {
           <h2>{data.title || t('shahad.packages.title', 'Find the plan for you')}</h2>
           <p>{data.subtitle || t('shahad.packages.subtitle', 'Choose what suits your goals and take the first step.')}</p>
         </div>
-        <Link to="/products" className="shahad-text-link">{t('shahad.packages.all', 'View all products')} <span aria-hidden="true">↗</span></Link>
+        {!informationPlans && items.length > 0 && <Link to="/products" className="shahad-text-link">{t('shahad.packages.all', 'View all products')} <span aria-hidden="true">↗</span></Link>}
       </div>
-      {isLoading ? <FixedProductsSkeleton /> : items.length > 0 ? (
+      {informationPlans ? <ShahadInfoPlans /> : isLoading ? <FixedProductsSkeleton /> : items.length > 0 ? (
         <div className="shahad-packages__grid">
           {items.map((item) => (
             <div key={item.id} className={`shahad-package${Number(item.id) === featured ? ' shahad-package--featured' : ''}`} data-shahad-reveal>

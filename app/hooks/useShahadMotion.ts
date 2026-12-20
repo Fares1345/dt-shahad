@@ -12,8 +12,9 @@ export function useShahadMotion(enabled: boolean, pathname: string, modalOpen: b
       dispose?.();
       dispose = undefined;
       if (!media.matches) return;
-      const [{ gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([
-        import('gsap'), import('gsap/ScrollTrigger'), import('lenis'),
+      const desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
+      const [{ gsap }, { ScrollTrigger }, lenisModule] = await Promise.all([
+        import('gsap'), import('gsap/ScrollTrigger'), desktop ? import('lenis') : Promise.resolve(undefined),
       ]);
       if (cancelled || current !== generation || !media.matches) return;
       gsap.registerPlugin(ScrollTrigger);
@@ -39,8 +40,7 @@ export function useShahadMotion(enabled: boolean, pathname: string, modalOpen: b
       observe();
       const observer = new MutationObserver(observe);
       observer.observe(main, { childList: true, subtree: true });
-      const desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
-      const lenis = desktop ? new Lenis({ duration: 0.75, smoothWheel: true, autoRaf: false,
+      const lenis = lenisModule ? new lenisModule.default({ duration: 0.75, smoothWheel: true, autoRaf: false,
         prevent: (node) => node instanceof HTMLElement && (!!node.closest('[role="dialog"], salla-modal, [data-lenis-prevent]') || document.body.classList.contains('modal-is-open') || document.body.classList.contains('menu-opened')) }) : undefined;
       const ticker = (time: number) => lenis?.raf(time * 1000);
       const update = () => ScrollTrigger.update();

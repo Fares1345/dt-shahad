@@ -9,7 +9,7 @@ export interface LatestProductsProps {
  * uses the latest real products and leads to the complete product catalog. */
 export function LatestProducts({ data }: LatestProductsProps) {
   return <>
-    <ShahadHero />
-    <ShahadPackages data={{ title: data.title }} />
+    <ShahadHero packagesLink />
+    <ShahadPackages />
   </>;
 }

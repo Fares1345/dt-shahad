@@ -19,6 +19,11 @@ export function StoreLogo(props: StoreLogoProps) {
   const { store, theme } = useTwilight();
   const scheme = settingsColorScheme(theme?.settings);
   const darkLogo = logoDarkUrl(theme?.settings);
+  const logo = store?.logo;
+  const placeholder = !logo || /\/placeholder\.(?:png|webp|svg)(?:[?#]|$)/i.test(logo);
+  if (placeholder && !darkLogo) {
+    return <span className="shahad-text-logo" aria-hidden={props.alt === '' || undefined}>{store?.name || 'DT. SHAHAD'}</span>;
+  }
   // With the shopper's toggle on, the page can be either scheme whatever the
   // merchant chose, and the server can't see the choice: let CSS pick.
   const shopperCanSwitch = shopperToggleEnabled(theme?.settings);
