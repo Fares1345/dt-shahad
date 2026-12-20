@@ -1,199 +1,120 @@
 {
-  "common": {
-    "titles": {
-      "home": "Home"
-    },
-    "actions": {
-      "choose_package": "Choose package",
-      "add_to_cart": "Add to cart",
-      "out_of_stock": "Out of stock"
-    },
-    "elements": {
-      "quantity": "Quantity",
-      "email": "Email",
-      "mobile": "Mobile number",
-      "save": "Save",
-      "ok": "OK",
-      "cancel": "Cancel",
-      "warning": "Warning",
-      "note": "Note",
-      "tax_number": "Tax Number"
-    },
-    "uploader": {
-      "drag_and_drop": "Drag and drop",
-      "browse": "Browse"
-    },
-    "breadcrumb": {
-      "aria": "Breadcrumb"
-    }
-  },
-  "blocks": {
-    "footer": {
-      "pages_links": "Page Links"
-    },
-    "header": {
-      "main_menu": "Main Menu"
-    }
-  },
-  "brand": {
-    "logo_aria": "DT. SHAHAD — Clinical Nutrition",
-    "loading": "DT. SHAHAD",
-    "tagline": "Clinical Nutritionist"
-  },
-  "noscript": {
-    "text": "To get full functionality of this site you need to enable JavaScript.",
-    "link": "How to enable JavaScript"
-  },
-  "header": {
-    "nav": {
-      "label": "Main navigation",
-      "packages": "Packages",
-      "about": "About us",
-      "blog": "Blog"
-    },
-    "mobile": {
-      "label": "Menu"
-    },
-    "aria": {
-      "search": "Search",
-      "cart": "Shopping cart",
-      "account": "Account",
-      "open_menu": "Open menu",
-      "close_menu": "Close menu"
-    }
-  },
-  "hero": {
-    "badge": "Customized meal plans 100%",
-    "title": "Nutrition designed\nfor your life",
-    "subtitle": "Evidence-based meal plans that help you build a more balanced lifestyle, tailored to your needs and daily routine.",
-    "cta": {
-      "primary": "Choose your package",
-      "secondary": "Discover DT. SHAHAD"
-    },
-    "stat": {
-      "products_label": "Products in store"
-    },
-    "image_alt": "Balanced meal plan",
-    "float": {
-      "label": "Your meal plan is ready",
-      "title": "Week 1 — starts today",
-      "breakfast": "Breakfast",
-      "lunch": "Lunch",
-      "dinner": "Dinner"
-    }
-  },
-  "packages": {
-    "eyebrow": "Packages",
-    "title": "4 packages, a plan that fits you",
-    "subtitle": "Choose the duration that fits your goals and start your journey with a therapeutic nutrition plan designed just for you.",
-    "featured_badge": "Most requested",
-    "details": "Package details →",
-    "empty": "No packages selected yet. Choose store products from the theme settings to show packages here."
-  },
-  "product": {
-    "description": "Description",
-    "related": {
-      "title": "Similar products"
-    }
-  },
-  "cart": {
-    "title": "Shopping Cart",
-    "empty": "Your cart is empty",
-    "empty_cta": "Browse products",
-    "remove": "Remove from cart",
-    "free_shipping": {
-      "title": "Free shipping",
-      "achieved": "You've earned free shipping",
-      "remaining": "Add :amount to get free shipping"
-    }
-  },
-  "blog": {
-    "title": "Blog",
-    "latest": "Latest articles",
-    "subtitle": "Tips and topics in therapeutic nutrition and a healthy lifestyle.",
-    "empty": "No articles yet.",
-    "read_more": "Read more →",
-    "author": "By :author",
-    "back": "← Back to blog"
-  },
-  "footer": {
-    "tagline": "Nutrition designed for your life. Evidence-based meal plans to help you build a more balanced lifestyle.",
-    "nav": {
-      "heading": "Navigation"
-    },
-    "contact": {
-      "heading": "Contact us",
-      "empty": "No contact information yet"
-    },
-    "copyright": "© 2026 DT. SHAHAD. All rights reserved.",
-    "powered": "Powered by Salla"
-  },
-  "pages": {
-    "cart": {
-      "total": "Total",
-      "empty": "Your cart is empty",
-      "continue_shopping": "Continue Shopping",
-      "cart_options": "Additional options"
-    },
-    "products": {
-      "add_to_cart": "Add to Cart",
-      "out_of_stock": "Out of Stock",
-      "starting_price": "Starting from",
-      "quantity": "Quantity",
-      "price": "Price",
-      "attachments": "Attachments"
-    },
-    "listing": {
-      "sorting": "Sort by",
-      "filters": "Filters"
-    },
-    "profile": {
-      "first_name": "First name",
-      "last_name": "Last name",
-      "birthday": "Birthday",
-      "birthday_placeholder": "Choose your birthday",
-      "gender": "Gender",
-      "gender_placeholder": "Choose gender",
-      "male": "Male",
-      "female": "Female"
-    },
-    "orders": {
-      "non_orders": "You have no orders yet",
-      "date": "Date",
-      "status": "Status",
-      "total": "Total",
-      "print": "Print",
-      "shipment_no": "Shipment number",
-      "tracking_url": "Track shipment",
-      "file_url": "File URL",
-      "finish_payment": "Complete payment",
-      "pending_payment_expired": "Payment deadline has expired",
-      "reorder": "Reorder",
-      "reorder_description": "You can reorder the same products again.",
-      "reorder_confirmation": "Do you want to reorder the same products?",
-      "cancel": "Cancel order",
-      "cancel_confirmation": "Are you sure you want to cancel this order?"
-    },
-    "order": {
-      "option_name": "Option",
-      "option_content": "Content",
-      "order_cancelation_desc": "You can cancel the order before it starts processing."
-    },
-    "rating": {
-      "rate": "Rate",
-      "rate_the_store": "Rate the store",
-      "rate_shipping": "Rate the shipping"
-    },
-    "thank_you": {
-      "hero_title": "Thank you for shopping with us! 😊",
-      "description": "Your order has been received and will be reviewed and confirmed shortly.",
-      "view_order_details": "View Order Details",
-      "order_id_label": "Order ID",
-      "email_sent_to": "Email sent to",
-      "resend_invoice": "Resend invoice email",
-      "send": "Send",
-      "support": "Support",
-      "invoice_sent_success": "Invoice sent successfully"
-    }
-  }
+  "shahad.hero.badge": "Clinical nutrition",
+  "shahad.hero.title": "Nourishment designed\nfor your life",
+  "shahad.hero.subtitle": "Thoughtful nutrition plans that fit your needs and daily routine, for a more balanced lifestyle.",
+  "shahad.hero.cta": "Explore packages",
+  "shahad.hero.alt": "A balanced meal",
+  "shahad.hero.caption": "Every day, a little more balance",
+  "shahad.packages.label": "Nutrition packages",
+  "shahad.packages.title": "Find the plan for you",
+  "shahad.packages.subtitle": "Choose what suits your goals and take the first step.",
+  "shahad.packages.all": "View all products",
+  "shahad.packages.featured": "Featured package",
+  "shahad.packages.empty": "New packages will be available soon.",
+  "shahad.packages.error": "Products could not be loaded. Please try again.",
+  "shahad.loading": "Loading",
+  "pages.cart.remove_item_title": "Remove item from cart?",
+  "pages.cart.remove_item_body": "Save it to your wishlist instead of deleting it, and come back to it whenever you like.",
+  "pages.cart.move_to_wishlist": "Move to wishlist instead of removing",
+  "pages.cart.remove_item": "Remove from cart",
+  "pages.cart.move_to_wishlist_failed": "Could not move to wishlist",
+  "pages.cart.moved_to_wishlist": "Moved to wishlist",
+  "pages.cart.total": "Total",
+  "pages.cart.empty": "Your cart is empty",
+  "pages.cart.continue_shopping": "Continue Shopping",
+  "pages.cart.added_to_cart": "Added to Cart",
+  "pages.cart.view_cart": "View Cart",
+  "pages.cart.apply_coupon_btn": "Apply",
+  "blocks.product_options.title": "Product options",
+  "blocks.product_options.required": "Required",
+  "blocks.product_options.added": "Added",
+  "blocks.product_options.more": "Show all options",
+  "pages.products.add_to_cart": "Add to Cart",
+  "pages.products.out_of_stock": "Out of Stock",
+  "pages.products.not_found": "Page not found",
+  "common.actions.save": "Save",
+  "common.actions.cancel": "Cancel",
+  "pages.thank_you.hero_title": "Thank you for shopping with us! 😊",
+  "pages.thank_you.description": "Your order has been received and will be reviewed and confirmed shortly.",
+  "pages.thank_you.view_order_details": "View Order Details",
+  "pages.thank_you.order_id_label": "Order ID",
+  "pages.thank_you.email_sent_to": "Email sent to",
+  "pages.thank_you.resend_invoice": "Resend invoice email",
+  "pages.thank_you.send": "Send",
+  "pages.thank_you.support": "Support",
+  "pages.thank_you.invoice_sent_success": "Invoice sent successfully",
+  "pages.thank_you.order_received": "Thank you for shopping with us. We are working on your order.",
+  "pages.thank_you.view_invoice": "View invoice",
+  "pages.thank_you.contact_us": "Got a question? We are happy to hear from you",
+  "pages.thank_you.cashback": "Cashback",
+  "pages.thank_you.loyalty_points": "Loyalty points",
+  "pages.thank_you.gifts_title": "Gifts you cannot miss 🎉",
+  "common.titles.home": "Home",
+  "common.titles.categories": "Categories",
+  "common.titles.account": "Account",
+  "common.titles.my_account": "My Account",
+  "common.titles.more": "More",
+  "common.titles.profile": "Profile",
+  "blocks.header.main_menu": "Menu",
+  "blocks.header.search": "Search",
+  "blocks.header.color_scheme": "Switch between light and dark mode",
+  "blocks.header.cart": "Cart",
+  "blocks.header.wishlist": "Wishlist",
+  "blocks.header.close": "Close",
+  "blocks.header.back": "Back",
+  "blocks.header.browse_all": "Browse all",
+  "blocks.header.login_to_your_account": "Log in to your store account",
+  "blocks.header.login": "Login",
+  "blocks.header.logout": "Logout",
+  "blocks.header.change_language": "Change language",
+  "blocks.header.change_currency": "Change currency",
+  "blocks.header.branches": "Branch",
+  "blocks.cart.products": "Products",
+  "blocks.cart.item_total": "Total",
+  "blocks.home.featured_products_tab": "Products",
+  "blocks.footer.important_links": "Important links",
+  "blocks.footer.telegram": "Telegram",
+  "blocks.footer.email": "Email",
+  "blocks.footer.mobile": "Mobile",
+  "blocks.footer.phone": "Phone",
+  "blocks.footer.whatsapp": "WhatsApp",
+  "blocks.footer.sbc_trusted_by": "Trusted by",
+  "blocks.footer.sbc_platform": "Business Platform",
+  "blocks.footer.newsletter": "Newsletter",
+  "blocks.footer.newsletter_placeholder": "Email address",
+  "blocks.footer.newsletter_subscribe": "Subscribe now",
+  "blocks.footer.newsletter_success": "Subscribed successfully",
+  "blocks.footer.newsletter_error": "Something went wrong, please try again",
+  "blocks.product.in_stock": "In stock",
+  "pages.products.barcode": "Barcode",
+  "pages.products.play_video": "Play video",
+  "blocks.home.testimonials": "Customer reviews",
+  "blocks.home.reviews_prev": "Previous",
+  "blocks.home.reviews_next": "Next",
+  "blocks.home.slider_page": "Slide",
+  "blocks.home.count_of": "of",
+  "blocks.home.discover_now": "Discover now",
+  "blocks.catalog.hide_filters": "Hide filters",
+  "blocks.catalog.show_filters": "Show filters",
+  "blocks.catalog.view": "View",
+  "blocks.catalog.view_grid": "Grid view",
+  "blocks.catalog.view_list": "List view",
+  "pages.wishlist.share": "Share",
+  "pages.wishlist.share_all": "Share the list",
+  "pages.wishlist.share_specific": "Share specific items",
+  "pages.wishlist.share_list_title": "Share wishlist",
+  "pages.wishlist.select_all": "Select all",
+  "common.elements.try_again": "Try again",
+  "pages.order.option_name": "Option name",
+  "pages.order.option_content": "Content",
+  "pages.order.can_edit_or_delete_your_review_within": "You can edit or delete your review within",
+  "pages.order.edit_period_ended": "The period to edit the review has ended",
+  "pages.order.delete_period_ended": "The period to delete the review has ended",
+  "pages.order.days_since_added": "days since it was added",
+  "blocks.home.blog": "Blog",
+  "blocks.order_options.title": "Order options",
+  "blocks.order_options.subtitle": "Choose from the available options.",
+  "blocks.order_options.continue": "Continue",
+  "blocks.order_options.total": "Total",
+  "blocks.order_options.required_message": "Please fill in the required fields"
 }

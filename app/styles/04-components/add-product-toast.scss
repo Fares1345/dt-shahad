@@ -13,7 +13,7 @@
   }
 
   @media (min-width: 768px) {
-    @apply w-[400px] rounded-lg;
+    @apply w-[400px] rounded;
     top: 1rem;
     left: auto;
     right: auto;
@@ -55,7 +55,7 @@
   }
 
   &__icon {
-    @apply flex-shrink-0;
+    @apply h-5 w-5 flex-shrink-0 text-green-500;
   }
 
   &__title {
@@ -83,7 +83,7 @@
   }
 
   &__image {
-    @apply flex-shrink-0 w-20 h-20 rounded-lg object-contain overflow-hidden bg-gray-50 border border-gray-100;
+    @apply flex-shrink-0 w-20 h-20 rounded object-contain overflow-hidden bg-gray-50 border border-gray-100;
 
     img {
       @apply w-full h-full object-contain;
@@ -166,7 +166,7 @@
     }
 
     &--primary {
-      @apply bg-primary text-white;
+      @apply bg-primary text-primary-reverse;
 
       &:hover {
         background-color: color-mix(in srgb, var(--color-primary) 90%, transparent);
