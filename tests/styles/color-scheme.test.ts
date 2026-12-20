@@ -263,7 +263,7 @@ describe('Salla web components in dark mode', () => {
 
   it('the generated overrides match the installed components (run pnpm gen:dark-components)', async () => {
     const { generate } = await import('../../scripts/salla-components-dark.mjs');
-    expect(readFileSync(generatedPath, 'utf8')).toBe(generate());
+    expect(readFileSync(generatedPath, 'utf8').replace(/\r\n/g, '\n')).toBe(generate());
   });
 
   it('only ever applies under a dark page, so light mode is the components\' own CSS', () => {
