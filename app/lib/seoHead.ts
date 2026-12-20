@@ -206,6 +206,14 @@ export type AdaptedHeadResult = {
   [key: string]: unknown;
 };
 
+/** Provide a store-level description only when the engine has none. Individual
+ * pages can still supply their own description through their route head. */
+export function withFallbackDescription(head: AdaptedHeadResult, description: string): AdaptedHeadResult {
+  const text = plainTextSnippet(description);
+  if (!text || head.meta?.some((tag) => tag.name === 'description' && typeof tag.content === 'string' && tag.content.trim())) return head;
+  return { ...head, meta: [...(head.meta ?? []).filter((tag) => tag.name !== 'description'), { name: 'description', content: text }] };
+}
+
 function siteNameFromMeta(meta: HeadMeta[] | undefined): string | undefined {
   const tag = meta?.find((entry) => entry.property === 'og:site_name');
   return typeof tag?.content === 'string' && tag.content.trim() ? tag.content.trim() : undefined;

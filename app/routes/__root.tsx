@@ -18,7 +18,7 @@ import {
   shopperToggleEnabled,
 } from '../lib/colorScheme';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../lib/routeIds';
-import { withStoreOrganizationName, type AdaptedHeadResult } from '../lib/seoHead';
+import { plainTextSnippet, withFallbackDescription, withStoreOrganizationName, type AdaptedHeadResult } from '../lib/seoHead';
 import appCssUrl from '../styles/app.css?url';
 import homeCriticalCss from '../styles/critical.scss?inline';
 import productCriticalCss from '../styles/critical-product.scss?inline';
@@ -52,12 +52,24 @@ function storeNameForOrganization(): string | undefined {
   }
 }
 
+function storeDescription(): string {
+  try {
+    const { settings, locale } = getTwilightContext();
+    const store = settings.store;
+    const description = plainTextSnippet(store?.meta?.description || store?.about);
+    if (description || !store?.name) return description;
+    return locale === 'ar' ? `${store.name} — تعرّف على الباقات الغذائية وخيارات التواصل مع المتجر.` : `${store.name} — Explore nutrition packages and ways to contact the store.`;
+  } catch {
+    return '';
+  }
+}
+
 export const Route = createRoot({
   shellComponent: RootComponent,
   ...(typeof engineHead === 'function'
     ? {
         head: (ctx: never) =>
-          withStoreOrganizationName(engineHead(ctx), storeNameForOrganization()),
+          withFallbackDescription(withStoreOrganizationName(engineHead(ctx), storeNameForOrganization()), storeDescription()),
       }
     : {}),
 });
