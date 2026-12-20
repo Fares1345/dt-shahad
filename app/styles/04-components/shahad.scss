@@ -1,0 +1,150 @@
+/* DT. SHAHAD: warm editorial surfaces, with the merchant's palette inherited. */
+.app-inner {
+  --shahad-ink: rgb(var(--theme-main));
+  --shahad-paper: rgb(var(--theme-page));
+  --shahad-surface: rgb(var(--theme-surface));
+  --shahad-muted: rgb(var(--theme-muted));
+  --shahad-line: rgb(var(--theme-line));
+  --shahad-radius: 1.25rem;
+}
+
+.site-header__bar {
+  border-block-end-color: rgb(var(--theme-line) / .7);
+  box-shadow: none;
+}
+.site-header__bar.is-scrolled { box-shadow: 0 4px 24px rgb(33 37 23 / .07); }
+.site-header .header-action { transition: color .18s, background-color .18s, scale .18s; }
+.site-header .header-action:active { scale: .94; }
+.site-header__brand { letter-spacing: -.02em; }
+.shahad-text-logo { display: inline-flex; align-items: center; justify-content: center; font-size: clamp(1.05rem, 2vw, 1.7rem); font-weight: 750; color: var(--shahad-ink); white-space: nowrap; }
+.store-footer { border-block-start: 1px solid var(--shahad-line); }
+.store-footer:not(.store-footer--sheet) { padding-block-start: clamp(1.25rem, 3vw, 2.75rem); }
+.store-footer:not(.store-footer--sheet) .store-footer__inner { padding-block: clamp(2rem, 5vw, 4.5rem); }
+.store-footer__brand h2, .store-footer__brand h3 { font-size: 1.45rem; font-weight: 650; }
+.store-footer__bottom { border-block-start: 1px solid rgb(var(--theme-line) / .6); }
+.store-footer .social-link:hover { color: var(--shahad-ink); background: rgb(120 130 92 / .1); }
+
+.shahad-hero-block, .shahad-packages-block { max-width: none !important; width: 100%; padding-inline: 0 !important; }
+.s-block--latest-products > .shahad-hero, .s-block--latest-products > .shahad-packages { width: 100%; }
+.shahad-hero {
+  display: grid;
+  grid-template-columns: 1.03fr .97fr;
+  width: min(100% - 4rem, 1344px);
+  margin: clamp(1.2rem, 3vw, 2.8rem) auto 0;
+  border-radius: var(--shahad-radius);
+  min-height: clamp(480px, 48vw, 640px);
+  border: 1px solid var(--shahad-line);
+  overflow: hidden;
+  background: var(--shahad-surface);
+  isolation: isolate;
+}
+.shahad-hero__copy {
+  display: flex;
+  position: relative;
+  align-items: center;
+  padding: clamp(2.5rem, 6vw, 6.25rem) clamp(2rem, 5vw, 5.5rem);
+  overflow: hidden;
+  background-image: radial-gradient(ellipse at 0 0, rgb(142 145 106 / .13), transparent 58%), radial-gradient(ellipse at 100% 100%, rgb(179 143 93 / .12), transparent 54%);
+}
+.shahad-hero__content { position: relative; z-index: 1; max-width: 34rem; }
+.shahad-particles { position: absolute; inset: 0; pointer-events: none; opacity: .9; }
+.shahad-eyebrow { display: flex; align-items: center; gap: .55rem; color: var(--shahad-ink); font-size: .82rem; font-weight: 700; margin-block-end: 1.25rem; }
+.shahad-eyebrow > span { width: 7px; height: 7px; border-radius: 50%; background: #78825c; box-shadow: 0 0 0 5px rgb(120 130 92 / .12); }
+.shahad-hero__title { color: var(--shahad-ink); margin: 0; font-size: clamp(2.35rem, 4.7vw, 5rem); line-height: 1.25; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
+.shahad-hero__title > span { display: block; }
+.shahad-hero__title > span + span { color: color-mix(in srgb, var(--shahad-ink) 72%, #919a6c); }
+[dir='rtl'] .shahad-hero__title { letter-spacing: 0; line-height: 1.38; }
+.shahad-hero__description { color: var(--shahad-ink); opacity: .78; margin-block: 1.4rem 2.1rem; font-size: clamp(.96rem, 1.25vw, 1.15rem); line-height: 1.9; max-width: 33rem; }
+.shahad-hero__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; }
+.shahad-cta { position: relative; display: inline-flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1rem 1.4rem; min-height: 52px; border-radius: 999px; background: #303b29; color: #fffdf8; font-weight: 700; transition: background .2s, scale .2s; }
+.shahad-cta:hover { background: #4b593d; color: #fff; }
+.shahad-cta:active { scale: .97; }
+.shahad-shine-border { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; }
+@keyframes shahad-shine { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .shahad-cta:is(:hover,:focus-visible) .shahad-shine-border { opacity: 1; animation: shahad-shine 1.2s ease-out both; }
+}
+.shahad-cta span, .shahad-text-link span { transition: translate .22s ease; }
+.shahad-cta:hover span, .shahad-text-link:hover span { translate: 2px -2px; }
+.shahad-text-link { display: inline-flex; align-items: center; gap: .55rem; color: var(--shahad-ink); font-weight: 600; min-height: 44px; }
+.shahad-hero__signature { position: absolute; inset-inline-start: clamp(2rem, 5vw, 5.5rem); inset-block-end: 1.4rem; font-size: .67rem; letter-spacing: .26em; font-weight: 700; opacity: .55; }
+.shahad-hero__media { position: relative; min-height: 100%; background: #575b42; overflow: hidden; }
+.shahad-hero__media img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 54%; transition: scale .7s cubic-bezier(.22, 1, .36, 1); }
+.shahad-hero__media::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(20 21 15 / .56)); pointer-events: none; }
+.shahad-hero__caption { position: absolute; z-index: 1; inset-inline: 1.7rem; inset-block-end: 1.55rem; color: white; font-size: .9rem; line-height: 1.5; border-block-start: 1px solid rgb(255 255 255 / .5); padding-block-start: .8rem; }
+
+.shahad-packages { width: min(100% - 4rem, 1344px); margin: clamp(3.5rem, 7vw, 7rem) auto; scroll-margin-top: 110px; }
+.shahad-packages__heading { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; margin-block-end: 2rem; }
+.shahad-packages__heading h2 { color: var(--shahad-ink); font-size: clamp(1.85rem, 3.6vw, 3.2rem); font-weight: 650; line-height: 1.4; text-wrap: balance; }
+.shahad-packages__heading h2 + p { color: var(--shahad-muted); margin-block-start: .75rem; line-height: 1.8; }
+.shahad-text-link { white-space: nowrap; border-block-end: 1px solid var(--shahad-line); }
+.shahad-packages__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.shahad-package { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.shahad-package > .s-product-card-entry { height: 100%; }
+.shahad-package__badge { position: absolute; inset-inline-start: .85rem; inset-block-start: .85rem; z-index: 3; color: #fff; background: #303b29; font-size: .74rem; font-weight: 700; padding: .4rem .85rem; border-radius: 999px; pointer-events: none; }
+.shahad-package--featured .s-product-card-entry { outline: 2px solid #78825c; outline-offset: -2px; }
+.shahad-packages__empty { padding: 2rem; border: 1px solid var(--shahad-line); border-radius: var(--shahad-radius); color: var(--shahad-muted); text-align: center; }
+.shahad-information__note { color: var(--shahad-muted); font-size: .9rem; margin-block-end: 1.5rem; line-height: 1.8; }
+.shahad-information__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.65rem); align-items: stretch; }
+.shahad-info-plan { display: flex; flex-direction: column; min-width: 0; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--shahad-surface); color: var(--shahad-ink); border: 1px solid var(--shahad-line); border-radius: var(--shahad-radius); transition: box-shadow .25s, border-color .25s; }
+.shahad-info-plan--featured { background: #303b29; color: #fffdf8; border-color: #303b29; }
+.shahad-info-plan__intro { padding-block-end: 1.3rem; border-block-end: 1px solid rgb(128 133 115 / .35); }
+.shahad-info-plan__duration { font-size: .85rem; margin-block-end: .6rem; font-weight: 650; }
+.shahad-info-plan__intro h3 { font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.5; font-weight: 650; }
+.shahad-info-plan__benefits { flex: 1; display: grid; align-content: start; gap: 1rem; padding-block: 1.5rem; font-size: .94rem; line-height: 1.65; }
+.shahad-info-plan__benefits li { display: flex; gap: .6rem; align-items: start; }
+.shahad-info-plan__benefits li > span { flex: 0 0 1.25rem; font-weight: 700; color: #64754d; }
+.shahad-info-plan--featured .shahad-info-plan__benefits li > span { color: #dde4c9; }
+.shahad-info-plan__bottom { border-block-start: 1px solid rgb(128 133 115 / .35); padding-block-start: 1.25rem; }
+.shahad-info-plan__price { font-size: 1.2rem; font-weight: 700; margin-block-end: 1rem; }
+.shahad-info-plan__cta { width: 100%; }
+.shahad-info-plan--featured .shahad-info-plan__cta { background: #fffdf8; color: #303b29; }
+.shahad-info-plan--featured .shahad-info-plan__cta:hover { background: #e5e7d9; color: #303b29; }
+.app-inner:has(.shahad-information) .mobile-bottom-bar__item.is-active { background: #303b29; color: #fffdf8; }
+@media (hover: hover) and (pointer: fine) { .shahad-info-plan:hover { border-color: #889478; box-shadow: 0 12px 32px rgb(41 43 35 / .10); } }
+@media (max-width: 767px) { .shahad-information__grid { grid-template-columns: 1fr; } }
+
+/* One card and action treatment for all catalog, search, category and wishlist pages. */
+.s-product-card-entry { border: 1px solid var(--shahad-line); border-radius: 1rem; overflow: hidden; transition: border-color .24s, box-shadow .24s; }
+.s-product-card-entry .s-product-card-image { overflow: hidden; }
+.s-product-card-entry .s-product-card-image img { transition: scale .48s cubic-bezier(.22, 1, .36, 1); }
+.s-product-card-entry .s-product-card-content { padding-inline: .9rem; padding-block: .8rem; }
+.s-product-card-entry .s-product-card-content-title { font-weight: 650; line-height: 1.55; }
+.s-product-card-entry .s-product-card-sale-price span { opacity: 1; color: var(--shahad-muted); }
+.s-product-card-entry salla-add-product-button, .s-product-card-entry .s-product-card-wishlist-btn { transition: scale .15s ease; }
+.s-product-card-entry salla-add-product-button:active, .s-product-card-entry .s-product-card-wishlist-btn:active { scale: .96; }
+.s-product-card-entry:focus-within { border-color: #78825c; box-shadow: 0 0 0 2px rgb(120 130 92 / .2); }
+.s-block__title h2 { font-weight: 650; line-height: 1.5; }
+.s-add-product-toast { border: 1px solid var(--shahad-line); border-radius: 1rem; box-shadow: 0 12px 44px rgb(24 33 20 / .15); }
+.shahad-navigation { position: fixed; inset-block-start: max(1rem, env(safe-area-inset-top)); inset-inline-start: 50%; translate: 50% 0; z-index: 100; display: flex; align-items: center; gap: .65rem; padding: .4rem 1rem; border: 1px solid rgb(120 130 92 / .25); border-radius: 999px; background: var(--shahad-surface); color: var(--shahad-ink); box-shadow: 0 6px 24px rgb(35 40 31 / .12); pointer-events: none; }
+[dir='ltr'] .shahad-navigation { translate: -50% 0; }
+.shahad-navigation__orbit { width: 32px; height: 32px; border: 1px solid rgb(120 130 92 / .3); border-radius: 50%; display: grid; place-items: center; }
+:where(a, button, input, select, textarea):focus-visible { outline: 2px solid #78825c; outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .s-product-card-entry:hover { border-color: #8d9279; box-shadow: 0 8px 25px rgb(40 44 32 / .09); }
+  .s-product-card-entry:hover .s-product-card-image img, .shahad-hero__media:hover img { scale: 1.045; }
+}
+@media (max-width: 1023px) {
+  .shahad-hero, .shahad-packages { width: calc(100% - 2rem); }
+  .shahad-hero__copy { padding: 2.8rem 1.75rem; }
+  .shahad-packages__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .shahad-hero { grid-template-columns: 1fr; min-height: 0; margin-block-start: .75rem; }
+  .shahad-hero__copy { padding: 1.8rem 1.35rem 1.9rem; }
+  .shahad-hero__actions { gap: .5rem 1.1rem; }
+  .shahad-hero__title { font-size: clamp(2rem, 8vw, 3.2rem); }
+  .shahad-hero__description { margin-block: .85rem 1.4rem; }
+  .shahad-hero__signature { display: none; }
+  .shahad-hero__media { aspect-ratio: 4 / 3; }
+  .shahad-hero__caption { inset-inline: 1.15rem; inset-block-end: 1rem; }
+  .shahad-packages { margin-block: 3rem; }
+  .shahad-packages__heading { align-items: start; flex-direction: column; gap: .5rem; }
+  .shahad-packages__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  .s-product-card-entry .s-product-card-content { padding-inline: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shahad-hero *, .s-product-card-entry *, .site-header .header-action { transition-duration: 0s !important; animation-duration: 0s !important; }
+  .shahad-particles { display: none; }
+}

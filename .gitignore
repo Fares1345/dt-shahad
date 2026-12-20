@@ -1,15 +1,12 @@
 node_modules/
 dist/
 .wrangler/
+wrangler.jsonc
 .env
 .env.*
 .DS_Store
 stats.html
 coverage/
 tsconfig.tsbuildinfo
-dev.log
 .tanstack/
-# Preprocessed twig tree used by the static preview renderer (dev/render.mjs)
-dev/.twig-build/
-# Empty JS stub if the CSS entry is ever re-wrapped in a TS entry (see vite.config.ts)
-public/assets/app.js
+app/routeTree.gen.ts

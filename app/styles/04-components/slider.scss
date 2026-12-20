@@ -2,12 +2,36 @@ salla-slider{
   @apply block;
   
   &.details-slider{
-    .s-slider-container{ 
-      @apply bg-white border-[1px] rounded-md;
+    @apply mb-2.5 md:mb-0;
+
+    /* Before Stencil upgrades this element (adds its own `hydrated` class)
+       and Swiper lays the track out, `.swiper-slide` is just a plain block —
+       every slide stacks vertically instead of only the first one showing.
+       Hide the rest until then. */
+    &:not(.hydrated) .swiper-slide:not(:first-child){
+      display: none;
+    }
+
+    .s-slider-container{
+      @apply bg-white border-[1px] rounded;
     }
 
     .swiper-slide{
-      @apply relative rounded-md bg-white ring-1 ring-inset ring-gray-100;
+      @apply relative rounded bg-white ring-1 ring-inset ring-gray-100;
+    }
+
+    /* Fixed 80×80 thumbnails. The theme `ProductGallery` fork runs the thumbs
+       swiper with `slidesPerView: 'auto'` so it measures this width instead of
+       laying the track out for quarter-width slides. */
+    .s-slider-thumbs .s-slider-thumbs-container .swiper-slide{
+      width: 80px !important;
+      height: 80px !important;
+      max-width: 80px;
+      flex: 0 0 80px;
+    }
+
+    .s-slider-thumbs .slide--one-fourth{
+      @apply w-full h-full max-w-none;
     }
 
     salla-button.btn--wishlist{
@@ -16,6 +40,52 @@ salla-slider{
 
     .s-slider-block__title-nav{
       @apply hidden sm:flex;
+    }
+
+    /* Desktop keeps the thumb strip; the auto-rendered dots are for mobile. */
+    .swiper-pagination{
+      @apply hidden;
+    }
+
+    /* Mobile: no thumbs — a frosted pill of dots over the image instead.
+       The active dot elongates. */
+    @media (max-width: 767px){
+      .s-slider-thumbs{
+        @apply hidden;
+      }
+
+      /* flat, edge-to-edge images — no rounded corners / hairline frame */
+      .s-slider-container,
+      .swiper-slide,
+      .swiper-slide img,
+      .swiper-slide picture{
+        @apply rounded-none;
+      }
+
+      .swiper-slide{
+        @apply ring-0;
+      }
+
+      .swiper-pagination.swiper-pagination-bullets{
+        @apply absolute inset-x-0 bottom-4 z-[3] mx-auto flex w-max items-center justify-center gap-1.5;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(4px);
+      }
+
+      .swiper-pagination-bullet{
+        @apply block h-1.5 w-1.5 rounded-full opacity-100;
+        margin: 0 !important;
+        background: rgba(0, 0, 0, 0.25);
+        transition:
+          width 0.25s ease,
+          background-color 0.25s ease;
+      }
+
+      .swiper-pagination-bullet-active{
+        @apply w-5 bg-[#111827]; // on the white pill over the photo: stays dark
+      }
     }
   }
 
@@ -27,6 +97,10 @@ salla-slider{
     @apply w-1/2 sm:w-2/6 md:w-1/4 lg:w-1/6;
   }
 
+  .slide--one-eighth{
+    @apply w-1/2 sm:w-2/6 md:w-1/4 lg:w-[12.5%];
+  }
+
 
   // Fix Flickering in Safari 
   .swiper-slide{
@@ -36,7 +110,7 @@ salla-slider{
 }
 
 .promotion-title{
-  @apply absolute z-10 top-4 rtl:right-0 ltr:left-0 font-bold text-sm bg-red-800 text-white rtl:rounded-l-md ltr:rounded-r-md;
+  @apply absolute z-10 top-4 rtl:right-0 ltr:left-0 font-bold text-sm bg-red-800 text-white rtl:rounded-l ltr:rounded-r;
   @apply w-auto m-0 px-3 py-2 #{!important};
 }
 
@@ -50,45 +124,6 @@ salla-slider{
       .overlay {
         opacity: 0;
       }
-    }
-  }
-}
-
-// Photos block slider
-salla-slider.photos-slider {
-  display: block;
-
-  .swiper-pagination-bullets.swiper-pagination-horizontal{
-    @apply bottom-0;
-  }
-
-  .swiper{
-    @apply rtl:pl-6 ltr:pr-6 rtl:md:pl-12 ltr:md:pr-12 pb-10;
-  }
-
-  .swiper{
-    @apply w-full mx-0;
-  }
-
-  &:not(.hydrated) > div {
-    @apply justify-center;
-  }
-
-  .swiper-slide {
-    @apply h-auto w-full lg:w-[80%] relative rounded-md overflow-hidden mx-1.5 md:mx-3 lg:mx-4;
-  }
-  
-  .swiper-pagination-bullet:not(.swiper-pagination-bullet-active){
-    @apply bg-gray-300;
-  }
-  
-  @media (max-width: 1024px) {
-    .swiper{
-      @apply rtl:pr-4 ltr:pl-4;
-    }
-
-    .swiper-slide {
-      @apply px-0;
     }
   }
 }
@@ -140,7 +175,7 @@ salla-slider.photos-slider {
 salla-slider{
   .swiper-pagination-bullet {
     width: 20px;
-    border-radius: 5px;
+    @apply rounded;
     background: #fff;
     opacity: 0.3;
 

@@ -1,117 +1,43 @@
-# DT. SHAHAD
+# DT. SHAHAD — Salla Twilight React
 
-Salla storefront theme for **DT. SHAHAD — Clinical Nutrition**, built on the
-standard [Twilight Twig](https://docs.salla.dev/421929m0) architecture (Twig
-views + Vite asset bundling). No React runtime.
+A clinical nutrition storefront theme on the official Salla Twilight React engine. The theme renders real store products, categories, account and cart data from Salla; it does not include a mock storefront or a separate checkout.
 
-Current version: **1.0.60**
+## Development
 
-## Requirements
+Use Node.js 22.22.2+, 24.15+ or 26+, pnpm 10+ and Salla CLI 3.x.
 
-- Node.js (LTS, 20+ recommended)
-- pnpm
-
-## Install
-
-```bash
-pnpm install
-```
-
-## Build
-
-```bash
+```sh
+pnpm install --frozen-lockfile
 pnpm build
+pnpm typecheck
+pnpm check:manifest
+pnpm test
 ```
 
-Compiles the styles into `public/app.css` and the scripts into
-`public/assets/`. The theme references these outputs from Twig via
-`{{ 'app.css' | asset }}` and `{{ 'assets/packages-card.js' | asset }}`.
+Link a demo store and start the official local preview:
 
-## Watch / development
-
-```bash
-pnpm watch
+```sh
+salla login
+salla theme dev --store <store-id>
+salla theme preview --with-editor
 ```
 
-Rebuilds assets continuously while editing SCSS/JS sources.
+The `.env` store binding is local only. A published storefront gets the store from its domain. `twilight.json` retains the previous DT. SHAHAD home-block UUIDs and field identifiers. The merchant can add or reorder **Home hero** and **DT. SHAHAD packages**, select real products and a featured package, choose colors and disable motion and particles from the theme editor.
 
-## Official Salla preview
+Without configured home blocks the homepage displays the nutrition introduction and package section. For merchants who cannot sell service products, enable the information-plan setting to show three editable plan descriptions and contact links sourced from the store's own public contact settings. Price fields are optional and can be filled after the merchant confirms them. Disable this setting when the merchant is ready to sell services and the section uses live Salla products. Product options, cart, payments, discounts, availability, search, accounts and other flows use Twilight's native functionality and its React wrappers.
 
-Preview the theme against a real Salla store with the Salla CLI:
+Run the responsive browser smoke test on the actual preview URL with `pnpm test:storefront <storefront-preview-url>`.
 
-```bash
-salla theme preview -E -s "<your-store-name>"
-```
+## Motion and accessibility
 
-Replace `<your-store-name>` with your Salla CLI store alias (see
-`salla store list`). The CLI starts a local asset server and opens a
-draft preview of the theme on the Salla storefront. Assets render from
-`localhost` during preview, so keep the CLI session running.
+- GSAP and ScrollTrigger handle one-time entrances and scroll reveals; Lenis is limited to fine-pointer desktop use and stops for theme drawers/modal scrolling.
+- The tsParticles background is decorative, lazy-loaded, limited to desktop, and pauses out of view. Motion mini handles short navigation opacity transitions. Lottie runs only when real navigation is pending longer than 180ms.
+- Magic UI Shine Border is adapted under MIT for the hero CTA. React Bits and Aceternity components are not redistributed because their licensing restricts selling/distributing components or themes in marketplaces. The corresponding effects are original implementations.
+- Native Salla product carousels and galleries already include a carousel system, so a second Swiper runtime is unnecessary.
+- CSS logical properties, responsive grids and reduced-motion settings support Arabic and English, keyboard navigation and touch.
 
-The theme is also built and published automatically by Salla from the
-GitHub repository (`master` branch) — push a commit, then use the Salla
-Theme Editor to publish it.
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for library licenses.
 
-## Static visual preview (no Salla runtime)
+## Release
 
-```bash
-node dev/serve.mjs
-```
-
-Then open `http://localhost:5000` (override with `PORT=...`).
-
-`dev/index.html` is **auto-generated** from the real Twig sources
-(`src/views/**/*.twig` + `locales/ar.json`) by `dev/render.mjs`
-(twig.js + mock Salla data). The server re-renders it automatically
-whenever a Twig or locale file changes — editing `header.twig` etc. is
-reflected immediately after a page refresh. Render once without the
-server: `pnpm dev:render`.
-
-**Important:** this is a *visual-only* mockup. It has no live Salla store
-data and no native Salla web components — those only work inside a real
-Salla storefront (see "Official Salla preview" above). Do not treat it as
-a substitute for runtime testing.
-
-## Theme structure
-
-```
-src/views/
-  layouts/master.twig        — base layout: RTL, fonts, app.css, hooks, header/footer
-  layouts/customer.twig      — customer-area layout (profile sidebar + user menu)
-  partials/                  — header.twig, footer.twig, logo.twig
-  pages/
-    index.twig               — homepage (dt-hero + dt-packages components)
-    product/index.twig       — category / offers / search / tag listings
-    product/single.twig      — product page
-    cart.twig                — cart page (native salla cart components)
-    blog/, customer/, page-single.twig, page.twig, category/single.twig
-  components/home/
-    dt-hero.twig             — hero section
-    dt-packages.twig         — products grid (featured badge)
-
-app/styles/                  — SCSS sources (Tailwind directives + design system)
-app/scripts/packages-card.js — source for the products-card script
-locales/                     — ar.json / en.json (translation keys, kept in sync)
-twilight.json                — theme metadata, version, features, settings
-```
-
-The design system lives in `app/styles/04-components/dt-shahad.scss`
-(DT. SHAHAD palette, header/hero/products/cart/customer styles).
-
-## Important
-
-The homepage packages section is driven by real store products. The
-merchant selects which products appear through the **Salla Theme Editor**
-(theme settings) — not by editing the theme source.
-
-## Validation
-
-- `pnpm build` — compiles and verifies the asset pipeline.
-- Locale files must stay symmetric (`locales/ar.json` ↔ `locales/en.json`).
-- Final runtime verification happens in the Salla preview (see above).
-
-## Deployment
-
-Push to the theme repository (`master`) — Salla builds and publishes the
-theme automatically. No deploy configuration or credentials ship with
-this theme.
+The official [Twilight React documentation](https://docs.salla.dev/twilight/react/local-development) explains preview and publication. After validating against the intended store and completing its marketplace listing, submit using `salla theme publish`. Publication is subject to Salla's review and account/listing requirements.

@@ -13,29 +13,34 @@ body {
   font-family: var(--font-main);
 }
 
-/* Prevent layout shift when modal/drawer opens — scrollbar stays visible */
-body.menu-opened {
-  overflow: hidden;
+/* Reserve the scrollbar gutter on the viewport at all times. When a modal or
+   drawer locks scrolling (see below) the scrollbar goes away, but the reserved
+   gutter keeps the content box the same width — so the page never jumps.
+   Must live on <html>, which owns the viewport scrollbar; putting it on <body>
+   has no effect once body overflow is hidden. */
+html {
   scrollbar-gutter: stable;
 }
 
-/* Keyboard focus indicator — visible on any background, absent for mouse clicks */
-:focus-visible {
-  outline: 2px solid var(--color-primary, #5A6340);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
+/* Scroll lock while a drawer (engine adds `menu-opened`) or a Salla modal
+   (`salla-modal` adds `modal-is-open`) is open. */
+body.menu-opened,
+body.modal-is-open {
+  overflow: hidden;
 }
 
-/* Respect users who prefer reduced motion — skip non-essential animation */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .dt-loader__spinner {
-    display: none;
-  }
+/* Contain horizontal overflow from full-bleed blocks (e.g. the featured-products
+   tab bar uses `width: 100vw`, which overhangs the content box by the reserved
+   scrollbar gutter). `clip` doesn't create a scroll container, so it won't
+   affect the fixed header or vertical dropdowns.
+
+   `bg-page` (white, or dark in dark mode): an ordinary browser tab's default canvas is white regardless, so
+   this never had to be explicit -- but the Themes Editor renders the storefront
+   inside an iframe whose own background shows through anywhere the page itself
+   doesn't paint one, which read as a grey/transparent flash behind every
+   section before its own background loaded. */
+.app-inner {
+  /* The page colour: white in light mode, dark in dark mode (behind the header too). */
+  @apply bg-page;
+  overflow-x: clip;
 }

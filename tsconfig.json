@@ -3,15 +3,18 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "jsx": "react-jsx",
     "strict": true,
-    "skipLibCheck": true,
     "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "baseUrl": ".",
-    "paths": {
-      "~/*": ["./*"]
-    }
+    "types": ["vite/client"]
   },
-  "include": ["vite.config.ts"],
-  "exclude": ["node_modules", "dist", "public"]
+  "files": [
+    "node_modules/@salla.sa/twilight-theme-engine/dist/ambient/salla-components.d.ts",
+    "node_modules/@salla.sa/twilight-theme-engine/dist/ambient/virtual-modules.d.ts"
+  ],
+  "include": ["app/**/*", "vite.config.ts", "*.d.ts"],
+  "exclude": ["node_modules", "dist"]
 }
